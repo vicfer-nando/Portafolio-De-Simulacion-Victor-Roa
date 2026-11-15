@@ -1,0 +1,9 @@
+Fecha UTC: 2026-11-12T16:03:07.327683400Z
+Java: 17.0.20.1+1
+VM: OpenJDK 64-Bit Server VM
+Proveedor: Eclipse Adoptium
+SO: Windows 11 10.0
+Arquitectura: amd64
+Procesadores logicos: 16
+Calentamientos: 5
+Repeticiones: 5

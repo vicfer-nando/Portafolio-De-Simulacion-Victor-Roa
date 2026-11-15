@@ -1,0 +1,15 @@
+VALIDACIÓN CRUZADA: CORRECTA
+Semilla: 42; a=1664525; c=1013904223; m=4294967296.
+Cuatro tamaños obligatorios presentes, únicos y ordenados.
+20/20 estados enteros y 20/20 valores normalizados coinciden exactamente.
+Secuencias contrastadas también contra el LCG de referencia en Python.
+Conteos dentro y fuera idénticos para todos los tamaños y repeticiones.
+Estimaciones de pi y errores iguales con tolerancia absoluta 1e-14 (relativa 0).
+CSV de mediciones verificados: media, mediana, desviación y reproducibilidad.
+Repeticiones por tamaño: 5; calentamientos previos: 5 de N=1000000.
+Menor error: N=1000000, pi=3.142712000000, error=0.001119346410.
+N=1000: menor tiempo promedio en Java; Python=0.420920 ms; Java=0.005200 ms.
+N=10000: menor tiempo promedio en Java; Python=4.244740 ms; Java=0.051460 ms.
+N=100000: menor tiempo promedio en Java; Python=42.336960 ms; Java=0.518320 ms.
+N=1000000: menor tiempo promedio en Java; Python=417.302360 ms; Java=5.167460 ms.
+Los tiempos corresponden a esta ejecución y dependen del hardware, versiones, JIT, carga y metodología.
