@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.class
+java/build/
+build/
+tmp/
+*.tmp
+*.log
+.idea/
+.vscode/
+.DS_Store
+*.pdf
+*.PDF

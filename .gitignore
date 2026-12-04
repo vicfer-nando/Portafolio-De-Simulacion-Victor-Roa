@@ -7,3 +7,34 @@ __pycache__/
 .mypy_cache/
 .vscode/
 "@ | Out-File -FilePath .gitignore -Encoding utf8
+# Entornos virtuales y cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Archivos compilados
+*.class
+bin/
+target/
+build/
+dist/
+
+# Configuraciones locales
+.idea/
+.vscode/
+
+# Credenciales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Archivos temporales
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
+~$*

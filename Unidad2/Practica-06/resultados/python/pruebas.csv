@@ -1,0 +1,3 @@
+configuracion,n,chi2,gl,p_chi,decision_chi,interpretacion_chi,d_mas,d_menos,ks,p_ks,decision_ks,interpretacion_ks
+principal,10000,9.758000000000001,9,0.37042949764030597,no se rechaza H0,No hay evidencia suficiente contra la uniformidad al 5%; no demuestra H0.,0.004712805710732931,0.012506133062019975,0.012506133062019975,0.08686683982703247,no se rechaza H0,No hay evidencia suficiente contra la uniformidad al 5%; no demuestra H0.
+deficiente,10000,90000.0,9,0.0,se rechaza H0,"Hay evidencia contra la uniformidad al 5%, bajo los supuestos de la prueba.",0.9375,0.0625,0.9375,0.0,se rechaza H0,"Hay evidencia contra la uniformidad al 5%, bajo los supuestos de la prueba."

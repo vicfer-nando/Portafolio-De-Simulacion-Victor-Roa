@@ -1,0 +1,5 @@
+Semilla 12345: comparadas=10000; coincidencias=10000; diferencias=0; porcentaje=100.00 %; primera diferencia=ninguna.
+Semilla 54321: comparadas=10000; coincidencias=10000; diferencias=0; porcentaje=100.00 %; primera diferencia=ninguna.
+Estados enteros: igualdad exacta; U: igualdad de double tras interpretar los decimales.
+Estadísticas: tolerancias absoluta y relativa 1e-12; se recalculan desde cada CSV.
+Resultado final: CORRECTO

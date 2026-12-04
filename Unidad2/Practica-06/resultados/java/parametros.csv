@@ -1,0 +1,3 @@
+configuracion,semilla,a,c,m,n,alpha,intervalos,p_ks_metodo
+"principal","42","1664525","1013904223","4294967296","10000","0.05","10","distribucion_finita_biblioteca"
+"deficiente","1","1","0","16","10000","0.05","10","distribucion_finita_biblioteca"

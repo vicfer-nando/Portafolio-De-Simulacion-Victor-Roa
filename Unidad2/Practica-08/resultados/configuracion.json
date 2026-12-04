@@ -1,0 +1,16 @@
+{
+  "n": 10000,
+  "semilla": 42,
+  "generador": "PCG64",
+  "tasas": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "ddof": 0,
+  "python": "3.13.14",
+  "numpy": "2.2.6",
+  "pandas": "2.2.3",
+  "matplotlib": "3.10.1",
+  "backend": "Agg"
+}

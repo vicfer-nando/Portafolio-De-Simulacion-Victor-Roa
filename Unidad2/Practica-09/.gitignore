@@ -1,0 +1,31 @@
+# Entornos y configuración local
+.venv/
+venv/
+env/
+.env
+.env.*
+.idea/
+.vscode/
+.codex/
+.agents/
+# Cachés y compilados
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+# Temporales de trabajo
+tmp/
+*.tmp
+*.log
+*.swp
+*~
+.DS_Store
+.ipynb_checkpoints/
+*.[pP][dD][fF]

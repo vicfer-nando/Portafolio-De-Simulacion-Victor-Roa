@@ -1,0 +1,185 @@
+{
+  "semilla": 42,
+  "tamanos_principales": [
+    1000,
+    5000,
+    10000
+  ],
+  "candidatos_por_propuesta": 10000,
+  "soporte": [
+    0,
+    1
+  ],
+  "generador": "PCG64",
+  "esquema": "SeedSequence(semilla).spawn(experimentos); cada hijo.spawn(2) para X y U",
+  "criterio": "U <= f(X)/(M*g(X))",
+  "inversa_propuesta_alternativa": "(sqrt(1+8*V)-1)/2",
+  "ddof_varianza": 0,
+  "prueba_ks": "bilateral, CDF teórica conocida, scipy.stats.kstest(method='auto')",
+  "graficas": {
+    "dpi": 200,
+    "intervalos_histograma": 30,
+    "dispersion": "todos los candidatos"
+  },
+  "versiones": {
+    "python": "3.13.14",
+    "numpy": "2.2.6",
+    "matplotlib": "3.10.3",
+    "scipy": "1.15.3",
+    "pandas": "2.2.3"
+  },
+  "experimentos": [
+    {
+      "experimento": "principal_n1000",
+      "objetivo": "f(x) = 2x",
+      "propuesta": "g(x) = 1",
+      "numero_candidatos": 1000,
+      "M": 2.0,
+      "eficiencia_teorica_porcentaje": 50.0,
+      "clave_experimento": [
+        0
+      ],
+      "clave_X": [
+        0,
+        0
+      ],
+      "clave_U": [
+        0,
+        1
+      ]
+    },
+    {
+      "experimento": "principal_n5000",
+      "objetivo": "f(x) = 2x",
+      "propuesta": "g(x) = 1",
+      "numero_candidatos": 5000,
+      "M": 2.0,
+      "eficiencia_teorica_porcentaje": 50.0,
+      "clave_experimento": [
+        1
+      ],
+      "clave_X": [
+        1,
+        0
+      ],
+      "clave_U": [
+        1,
+        1
+      ]
+    },
+    {
+      "experimento": "principal_n10000",
+      "objetivo": "f(x) = 2x",
+      "propuesta": "g(x) = 1",
+      "numero_candidatos": 10000,
+      "M": 2.0,
+      "eficiencia_teorica_porcentaje": 50.0,
+      "clave_experimento": [
+        2
+      ],
+      "clave_X": [
+        2,
+        0
+      ],
+      "clave_U": [
+        2,
+        1
+      ]
+    },
+    {
+      "experimento": "complementaria_n1000",
+      "objetivo": "f(x) = 3x²",
+      "propuesta": "g(x) = 1",
+      "numero_candidatos": 1000,
+      "M": 3.0,
+      "eficiencia_teorica_porcentaje": 33.333333333333336,
+      "clave_experimento": [
+        3
+      ],
+      "clave_X": [
+        3,
+        0
+      ],
+      "clave_U": [
+        3,
+        1
+      ]
+    },
+    {
+      "experimento": "complementaria_n5000",
+      "objetivo": "f(x) = 3x²",
+      "propuesta": "g(x) = 1",
+      "numero_candidatos": 5000,
+      "M": 3.0,
+      "eficiencia_teorica_porcentaje": 33.333333333333336,
+      "clave_experimento": [
+        4
+      ],
+      "clave_X": [
+        4,
+        0
+      ],
+      "clave_U": [
+        4,
+        1
+      ]
+    },
+    {
+      "experimento": "complementaria_n10000",
+      "objetivo": "f(x) = 3x²",
+      "propuesta": "g(x) = 1",
+      "numero_candidatos": 10000,
+      "M": 3.0,
+      "eficiencia_teorica_porcentaje": 33.333333333333336,
+      "clave_experimento": [
+        5
+      ],
+      "clave_X": [
+        5,
+        0
+      ],
+      "clave_U": [
+        5,
+        1
+      ]
+    },
+    {
+      "experimento": "propuestas_uniforme_n10000",
+      "objetivo": "f(x) = 2x",
+      "propuesta": "g(x) = 1",
+      "numero_candidatos": 10000,
+      "M": 2.0,
+      "eficiencia_teorica_porcentaje": 50.0,
+      "clave_experimento": [
+        6
+      ],
+      "clave_X": [
+        6,
+        0
+      ],
+      "clave_U": [
+        6,
+        1
+      ]
+    },
+    {
+      "experimento": "propuestas_alternativa_n10000",
+      "objetivo": "f(x) = 2x",
+      "propuesta": "g(x) = 0.5 + x",
+      "numero_candidatos": 10000,
+      "M": 1.3333333333333333,
+      "eficiencia_teorica_porcentaje": 75.0,
+      "clave_experimento": [
+        7
+      ],
+      "clave_X": [
+        7,
+        0
+      ],
+      "clave_U": [
+        7,
+        1
+      ]
+    }
+  ]
+}

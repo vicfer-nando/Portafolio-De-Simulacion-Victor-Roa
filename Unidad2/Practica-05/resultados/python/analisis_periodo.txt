@@ -1,0 +1,17 @@
+Práctica N.º 05 - Análisis del período
+a=1664525; c=1013904223; m=4294967296
+Factores primos de m: [2]
+gcd(c,m)=1: True (c es impar; m=2^32)
+a-1=1664524 divisible por 2: True
+a-1 divisible por 4: True
+Hull-Dobell: período teórico completo = 4294967296 estados.
+No se recorre el ciclo completo; la prueba es matemática.
+Semilla 12345: 10000 observaciones; repeticiones observadas=0.
+Semilla 54321: 10000 observaciones; repeticiones observadas=0.
+La ausencia de repeticiones en una muestra no demuestra el período.
+Experimentos complementarios (se incluye X0 y la repetición final):
+a,c,m,semilla=(5, 1, 16, 0): [0, 1, 6, 15, 12, 13, 2, 11, 8, 9, 14, 7, 4, 5, 10, 3, 0]
+Transitorio=0; inicio del ciclo=0; longitud del ciclo=16.
+a,c,m,semilla=(2, 0, 16, 1): [1, 2, 4, 8, 0, 0]
+Transitorio=4; inicio del ciclo=0; longitud del ciclo=1.
+En el ejemplo inadecuado, 1,2,4,8 son transitorios y 0 es un punto fijo.

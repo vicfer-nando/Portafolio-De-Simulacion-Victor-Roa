@@ -1,0 +1,10 @@
+test_rechaza_media_sin_respaldo (__main__.PruebasIntegracion.test_rechaza_media_sin_respaldo) ... ok
+test_rechaza_secuencia_alterada (__main__.PruebasIntegracion.test_rechaza_secuencia_alterada) ... ok
+test_rechaza_tamano_duplicado (__main__.PruebasIntegracion.test_rechaza_tamano_duplicado) ... ok
+test_rechazo_parametros_cli (__main__.PruebasIntegracion.test_rechazo_parametros_cli) ... ok
+test_semilla_alternativa_y_ruta_con_espacios (__main__.PruebasIntegracion.test_semilla_alternativa_y_ruta_con_espacios) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 9.568s
+
+OK

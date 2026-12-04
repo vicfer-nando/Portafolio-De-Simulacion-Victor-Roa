@@ -1,0 +1,7 @@
+requisito,resultado,detalle
+LCG y pruebas: principal,OK,"10000 estados y U exactos; frecuencias, estadísticos, p y decisiones verificados"
+LCG y pruebas: deficiente,OK,"10000 estados y U exactos; frecuencias, estadísticos, p y decisiones verificados"
+Monte Carlo N=1000,OK,773 puntos dentro; mismo π y error; cinco mediciones y mediana verificadas
+Monte Carlo N=10000,OK,7798 puntos dentro; mismo π y error; cinco mediciones y mediana verificadas
+Monte Carlo N=100000,OK,78749 puntos dentro; mismo π y error; cinco mediciones y mediana verificadas
+Monte Carlo N=1000000,OK,785678 puntos dentro; mismo π y error; cinco mediciones y mediana verificadas

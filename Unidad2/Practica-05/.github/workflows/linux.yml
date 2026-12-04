@@ -1,0 +1,44 @@
+name: Validación de la Práctica 05 en GNU/Linux
+
+on: [push, pull_request]
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.13']
+    env:
+      MPLBACKEND: Agg
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Preparar entorno y comprobar dependencias
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements.txt
+          .venv/bin/python -m pip check
+      - name: Pruebas Python e integración en copia temporal
+        run: .venv/bin/python -m unittest discover -s python/tests -v
+      - name: Compilar y probar Java
+        run: |
+          mkdir -p java/build
+          javac -encoding UTF-8 -d java/build java/src/*.java java/tests/*.java
+          java -Djava.awt.headless=true -cp java/build PruebasLCG
+      - name: Ejecutar Bash desde otra carpeta y comprobar salidas
+        run: |
+          cd /tmp
+          bash "$GITHUB_WORKSPACE/scripts/ejecutar_todo.sh"
+          cd "$GITHUB_WORKSPACE"
+          .venv/bin/python scripts/verificar_salidas.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resultados-python-${{ matrix.python }}
+          path: resultados/

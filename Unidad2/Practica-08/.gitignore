@@ -1,0 +1,32 @@
+# Entornos y cachés de Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Archivos temporales y configuración local
+tmp/
+*.tmp
+*.temp
+*.log
+*.swp
+*~
+.cache/
+.matplotlib/
+.idea/
+.vscode/
+.env
+.env.*
+*.[pP][dD][fF]
+
+# Los resultados de ejemplo se conservan en el repositorio.

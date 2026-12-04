@@ -1,0 +1,1 @@
+Revision visual realizada: cuatro graficos legibles, ejes y leyendas correctos, sin etiquetas recortadas; convergencia ajustada para separar el texto de la curva.
