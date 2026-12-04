@@ -1,1 +1,0 @@
-Compilación javac completada correctamente, código de salida 0.

@@ -1,1 +1,0 @@
-Informe y README actualizados a partir de los CSV validados.

@@ -1,7 +1,0 @@
-VERIFICACIÓN DE ENTREGA: CORRECTA
-PDF original: SHA-256 intacto.
-CSV de resultados, secuencias y mediciones: validación cruzada correcta.
-Cuatro PNG válidos y de resolución suficiente.
-README, informe y guion: presentes; enlaces relativos válidos.
-Archivos fuente, scripts y evidencias: presentes.
-La inspección visual de los gráficos se documenta por separado; este verificador comprueba archivos e integridad.

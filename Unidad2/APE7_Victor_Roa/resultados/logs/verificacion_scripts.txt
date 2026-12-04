@@ -1,5 +1,0 @@
-﻿PowerShell: analisis de sintaxis correcto.
-Bash: analisis de sintaxis correcto con Git Bash; sin ejecucion nativa Linux.
-Politica efectiva de PowerShell: Restricted
-Intento de ejecucion .ps1: No se puede cargar el archivo C:\Users\USUARIO\Desktop\Victor Roa - APE7\ejecutar_todo.ps1 porque la ejecución de scripts está deshabilitada en este sistema. Para obtener más información, consulta el tema about_Execution_Policies en https:/go.microsoft.com/fwlink/?LinkID=135170.
-No se modifico la politica. Ejecucion completa realizada mediante python ejecutar_todo.py.

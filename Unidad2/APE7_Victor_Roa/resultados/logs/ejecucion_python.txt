@@ -1,7 +1,0 @@
-Python 3.13.14: 5 calentamientos de N=1000000
-      n  semilla  dentro  fuera  pi_estimado  error_absoluto  tiempo_promedio_ms  tiempo_mediana_ms
-   1000       42     773    227     3.092000        0.049593             0.42092             0.4221
-  10000       42    7798   2202     3.119200        0.022393             4.24474             4.2468
- 100000       42   78749  21251     3.149960        0.008367            42.33696            42.2043
-1000000       42  785678 214322     3.142712        0.001119           417.30236           416.6183
-Exportación Python correcta.
