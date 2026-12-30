@@ -1,0 +1,129 @@
+name: Validar diez APE en Ubuntu
+on:
+  push:
+    branches: [pruebas-ape-ubuntu]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        carpeta: [Unidad1/Practica-01, Unidad1/Practica-02, Unidad1/Practica-03, Unidad1/Practica-04, Unidad2/Practica-05, Unidad2/Practica-06, Unidad2/Practica-07, Unidad2/Practica-08, Unidad2/Practica-09, Unidad2/Practica-10]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Ejecutar y comprobar la práctica
+        working-directory: ${{ matrix.carpeta }}
+        shell: bash
+        env:
+          PYTHONUTF8: '1'
+          MPLBACKEND: Agg
+        run: |
+          ape=${PWD##*-}
+          # Preparar los cambios locales solo en el directorio temporal del runner.
+          case "$ape" in
+            01|02) cp ../../requirements.txt . ;;
+            03)
+              printf '%s\n' 'simpy>=4.1,<5' 'numpy>=1.26,<3' 'matplotlib>=3.9,<4' > simul_lineas_espera/requirements.txt
+              sed -i '/^    def mostrar_escenario(self, esc, t, s):/a\        if not (sys.stdin.isatty() and sys.stdout.isatty()):\n            return super().mostrar_escenario(esc, t, s)' simul_lineas_espera/view/vista_animada.py ;;
+          esac
+          for f in view.py simulacion/graficos.py; do
+            if [[ "$ape" == 01 || "$ape" == 10 ]] && [[ -f "$f" ]]; then
+              sed -i '/^import matplotlib.pyplot as plt/i import matplotlib\nmatplotlib.use("Agg")' "$f"
+            fi
+          done
+          cat > linux.sh <<'BASH_HEADER'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+          export MPLBACKEND=Agg PYTHONUTF8=1
+          BASH_HEADER
+          case "$ape" in
+            01|02|08|09|10) cat >> linux.sh <<'LAUNCHER'
+          if [[ ! -x .venv/bin/python ]]; then
+              python3 -m venv .venv
+          fi
+          py=.venv/bin/python
+          "$py" -m pip install --disable-pip-version-check -r requirements.txt
+          "$py" main.py "$@"
+          LAUNCHER
+            ;;
+            03) cat >> linux.sh <<'LAUNCHER'
+          cd "simul_lineas_espera"
+          if [[ ! -x .venv/bin/python ]]; then
+              python3 -m venv .venv
+          fi
+          py=.venv/bin/python
+          "$py" -m pip install --disable-pip-version-check -r requirements.txt
+          "$py" main.py "$@"
+          LAUNCHER
+            ;;
+            04) cat >> linux.sh <<'LAUNCHER'
+          cd "Practica 4"
+          mkdir -p target/classes
+          javac --release 17 -encoding UTF-8 -d target/classes src/main/java/sir/*.java src/main/java/sir/*/*.java
+          java -Dfile.encoding=UTF-8 -cp target/classes sir.Main "$@"
+          LAUNCHER
+            ;;
+            05) cat >> linux.sh <<'LAUNCHER'
+          if [[ ! -x .venv/bin/python ]]; then
+              python3 -m venv .venv
+          fi
+          py=.venv/bin/python
+          "$py" -m pip install --disable-pip-version-check -r requirements.txt
+          bash scripts/ejecutar_todo.sh
+          LAUNCHER
+            ;;
+            06) cat >> linux.sh <<'LAUNCHER'
+          if [[ ! -x .venv/bin/python ]]; then
+              python3 -m venv .venv
+          fi
+          py=.venv/bin/python
+          "$py" -m pip install --disable-pip-version-check -r python/requirements.txt
+          mkdir -p resultados java/build
+          jar=java/lib/commons-math3-3.6.1.jar
+          [[ -s "$jar" ]] || { echo "Falta $jar" >&2; exit 1; }
+          "$py" python/verificar.py 2>&1 | tee resultados/verificacion_python.txt
+          "$py" python/main.py
+          javac -encoding UTF-8 -cp "$jar" -d java/build java/src/main/java/ape006/*.java
+          java -Dfile.encoding=UTF-8 -cp "java/build:$jar" ape006.Verificacion 2>&1 | tee resultados/verificacion_java.txt
+          java -Dfile.encoding=UTF-8 -cp "java/build:$jar" ape006.Main
+          java -version > resultados/entorno_java.txt 2>&1
+          "$py" comparar_resultados.py
+          LAUNCHER
+            ;;
+            07) cat >> linux.sh <<'LAUNCHER'
+          bash ejecutar_todo.sh "$@"
+          LAUNCHER
+            ;;
+          esac
+          sha256sum linux.sh
+          marca=$(mktemp)
+          generado() { [[ -s "$1" && "$1" -nt "$marca" ]]; }
+          bash linux.sh < /dev/null
+          case "$ape" in
+            01) generado indice_lluvia.png ;;
+            02) .venv/bin/python -m unittest test_model.py ;;
+            03) generado simul_lineas_espera/graficas/1_tamano_cola.png ;;
+            04) generado "Practica 4/resultados/resultados_java.csv" ;;
+            05)
+              .venv/bin/python scripts/verificar_salidas.py
+              .venv/bin/python -m unittest discover -s python/tests -v
+              mkdir -p java/build
+              javac -encoding UTF-8 -d java/build java/src/*.java java/tests/*.java
+              java -Djava.awt.headless=true -cp java/build PruebasLCG ;;
+            06) generado resultados/verificacion_java.txt ;;
+            07) generado resultados/logs/resumen_ejecucion.txt ;;
+            08|09|10) .venv/bin/python -m unittest discover -s tests -v ;;
+          esac
