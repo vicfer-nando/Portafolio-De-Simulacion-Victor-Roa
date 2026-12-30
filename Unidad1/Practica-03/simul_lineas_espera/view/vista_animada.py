@@ -30,6 +30,8 @@ class VistaAnimada(VistaConsola):
         os.makedirs(carpeta, exist_ok=True)    
 
     def mostrar_escenario(self, esc, t, s):
+        if not (sys.stdin.isatty() and sys.stdout.isatty()):
+            return super().mostrar_escenario(esc, t, s)
         try:
             input(f"\nPresiona Enter para ver la animación del escenario "
                   f"{esc.numero} (Ctrl+C la salta)... ")

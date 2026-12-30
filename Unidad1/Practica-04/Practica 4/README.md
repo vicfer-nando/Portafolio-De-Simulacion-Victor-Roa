@@ -1,5 +1,16 @@
 # Simulación SIR
 
+## Inicio rápido en GNU/Linux
+
+Requisitos recomendados en Ubuntu 24.04 — Bash y JDK 17. Desde la raíz del repositorio:
+
+```bash
+bash Unidad1/Practica-04/linux.sh
+```
+
+Desde `Practica-04` basta con `bash linux.sh`. El lanzador compila con javac sin Maven. La opción `--salida` permite elegir el CSV.
+
+
 Implementación en Java de una simulación epidemiológica SIR (Susceptibles-Infectados-Recuperados) basada en agentes, con exportación de resultados a CSV y un modelo equivalente en NetLogo para comparar resultados.
 
 ## Características
@@ -48,29 +59,29 @@ Implementación en Java de una simulación epidemiológica SIR (Susceptibles-Inf
     └── resultados_java.csv
 ```
 
-## Compilación y ejecución
+## Compilación y ejecución opcional con Maven
 
 Compilar y generar el JAR:
 
-```powershell
+```bash
 mvn clean package
 ```
 
 Ejecutar con la salida predeterminada (`resultados/resultados_java.csv`):
 
-```powershell
+```bash
 java -jar target/sir-simulacion.jar
 ```
 
 Especificar otro archivo de salida:
 
-```powershell
+```bash
 java -jar target/sir-simulacion.jar --salida resultados/mi_simulacion.csv
 ```
 
 Mostrar la ayuda:
 
-```powershell
+```bash
 java -jar target/sir-simulacion.jar --help
 ```
 
@@ -151,6 +162,6 @@ El archivo `netlogo/modelo_sir_netlogo.nlogox.nlogox` contiene un modelo equival
 
 El proyecto incluye JUnit 5 como dependencia de pruebas. Puedes ejecutar:
 
-```powershell
+```bash
 mvn test
 ```

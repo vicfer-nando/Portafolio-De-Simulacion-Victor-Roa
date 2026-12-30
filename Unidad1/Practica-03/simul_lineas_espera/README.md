@@ -1,5 +1,16 @@
 # Simulación de líneas de espera M/M/1
 
+## Inicio rápido en GNU/Linux
+
+Requisitos recomendados en Ubuntu 24.04 — Bash y Python 3.12 con venv y pip. Desde la raíz del repositorio:
+
+```bash
+bash Unidad1/Practica-03/linux.sh
+```
+
+Desde `Practica-03` basta con `bash linux.sh`. El script prepara un entorno virtual local. La primera instalación requiere acceso a los paquetes. Pulsa Enter para cada escenario. Los PNG se guardan en `simul_lineas_espera/graficas/`.
+
+
 Programa en Python que **compara el modelo teórico de una cola M/M/1 con una simulación de eventos discretos**. Para cada escenario (λ, μ) calcula las métricas ρ, L, Lq, W y Wq de dos formas (fórmulas y simulación con SimPy), anima la cola en la terminal y guarda tres gráficas comparativas.
 
 ## Contenido
@@ -31,7 +42,7 @@ Del lenguaje estándar se usan: `abc` (clases abstractas), `threading` y `queue`
 
 La animación en consola usa **códigos ANSI** (colores y movimiento del cursor), por lo que no requiere ninguna librería adicional.
 
-> `requirements.txt` no fija versiones. Las de la tabla son las que están instaladas en el `.venv` incluido en el proyecto.
+> Las versiones de desarrollo son orientativas. El entorno virtual se crea localmente.
 
 ---
 
@@ -73,65 +84,22 @@ Si λ ≥ μ el sistema es inestable (la cola crece sin límite). El programa lo
 
 ---
 
-## 3. Instalación
+## 3. Instalación en Linux
 
-### Requisitos previos
+El lanzador crea el entorno local e instala SimPy, NumPy y Matplotlib. Para hacerlo manualmente desde `simul_lineas_espera`:
 
-- Python 3 instalado (el proyecto se desarrolló con 3.14.4).
-- `pip`.
-- Una terminal con soporte de **UTF-8 y colores ANSI** (por los símbolos `λ μ ρ █ ▁ ┌` y los colores de la animación).
-
-### Pasos
-
-1. Ubícate en la carpeta del proyecto (la que contiene `main.py`):
-
-   ```bash
-   cd simul_lineas_espera
-   ```
-
-2. Crea un entorno virtual (recomendado):
-
-   ```bash
-   python3 -m venv .venv
-   ```
-
-3. Actívalo:
-
-   | Sistema | Comando |
-   |---|---|
-   | Linux / macOS | `source .venv/bin/activate` |
-   | Windows (PowerShell) | `.venv\Scripts\Activate.ps1` |
-   | Windows (cmd) | `.venv\Scripts\activate.bat` |
-
-4. Instala las dependencias:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-   Esto instala `simpy`, `matplotlib` y `numpy` (contenido de `requirements.txt`).
-
-5. Comprueba la instalación:
-
-   ```bash
-   python -c "import simpy, numpy, matplotlib; print('Todo listo')"
-   ```
-
-> Si copias o compartes el proyecto, no hace falta incluir la carpeta `.venv`: cada persona la recrea con los pasos 2 a 4.
-
----
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
 
 ## 4. Cómo ejecutar
 
-Desde la carpeta del proyecto (donde está `main.py`) y con el entorno virtual activado:
-
 ```bash
-python main.py
+.venv/bin/python main.py
 ```
 
-> **Nota:** también puedes lanzarlo desde otra carpeta indicando la ruta (`python ruta/a/main.py`). La diferencia es que la carpeta `graficas/` se crea en la carpeta desde donde lo ejecutas, no junto a `main.py`.
-
----
+Sin terminal interactiva se omite la animación y se conservan las métricas y las gráficas. Para usar ese modo en una terminal, añade `< /dev/null` al comando.
 
 ## 5. Cómo usar el programa
 
@@ -358,7 +326,7 @@ Esc      λ    μ    ρ(T)    L(T)    L(S)   Lq(T)   Lq(S)    W(T)    W(S)   Wq(
 
 | Problema | Posible causa y solución |
 |---|---|
-| `ModuleNotFoundError: No module named 'simpy'` (o `numpy`, `matplotlib`) | Falta instalar dependencias o no está activado el entorno virtual. Repite los pasos 3 y 4 de la instalación. |
+| `ModuleNotFoundError: No module named 'simpy'` (o `numpy`, `matplotlib`) | Falta instalar dependencias o no está activado el entorno virtual. Repite la instalación del apartado 3. |
 | Aparecen símbolos extraños (`←[96m`, `?`) en lugar de colores o de `λ μ ρ` | La terminal no interpreta ANSI o UTF-8. Usa una terminal moderna (por ejemplo, Windows Terminal en Windows). |
 | La animación se ve "apilada" en vez de redibujarse en el mismo lugar | La terminal no soporta el movimiento del cursor con códigos ANSI. |
 | No se abren ventanas con las gráficas | Es lo esperado: se usa el backend `Agg` y solo se guardan archivos PNG en `graficas/`. |

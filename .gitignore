@@ -1,12 +1,3 @@
-@"
-.venv/
-venv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.mypy_cache/
-.vscode/
-"@ | Out-File -FilePath .gitignore -Encoding utf8
 # Entornos virtuales y cache
 .venv/
 venv/
@@ -38,3 +29,5 @@ dist/
 Thumbs.db
 .DS_Store
 ~$*
+.venv-linux/
+.mypy_cache/

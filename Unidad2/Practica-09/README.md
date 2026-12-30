@@ -1,5 +1,16 @@
 # Práctica 09: generación de variables aleatorias por aceptación-rechazo
 
+## Inicio rápido en GNU/Linux
+
+Requisitos recomendados en Ubuntu 24.04 — Bash y Python 3.12 con venv y pip. Desde la raíz del repositorio:
+
+```bash
+bash Unidad2/Practica-09/linux.sh
+```
+
+Desde `Practica-09` basta con `bash linux.sh`. El script prepara un entorno virtual local. La primera instalación requiere acceso a los paquetes. Genera tablas y figuras en `resultados/` sin abrir ventanas.
+
+
 Proyecto académico de simulación en Python que implementa explícitamente el método de Von Neumann. Estudia dos densidades objetivo en [0,1], la variación de la aceptación con el número de candidatos y el efecto de elegir una propuesta más próxima al objetivo.
 
 La aplicación de consola ejecuta toda la práctica sin interacción manual, conserva cada decisión y produce tablas, comprobaciones estadísticas y seis figuras. Los resultados de ejemplo incluidos en `resultados/` proceden de una ejecución real con semilla 42.
@@ -104,11 +115,10 @@ sudo apt install -y git python3 python3-venv python3-pip
 
 Comprobar que `python3 --version` corresponde al intervalo admitido. Si la distribución ofrece otra versión, utilizar una versión compatible de Python y su paquete `venv` correspondiente.
 
-La URL definitiva todavía debe proporcionarse. Sustituir `URL_DEL_REPOSITORIO` por la URL real de clonación; el nombre `proyecto` es solo el directorio local de destino:
+Desde la raíz del portafolio, para instalar manualmente:
 
 ```bash
-git clone URL_DEL_REPOSITORIO proyecto
-cd proyecto
+cd Unidad2/Practica-09
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt

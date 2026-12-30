@@ -3,6 +3,8 @@ Vista (V de MVC): se encarga de mostrar los resultados, ya sea como tabla
 de texto en consola o como graficas (matplotlib). No calcula nada: solo
 recibe los HourRecord ya procesados y los presenta.
 """
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 

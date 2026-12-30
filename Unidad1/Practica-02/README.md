@@ -1,5 +1,16 @@
 # Práctica 02: Análisis comparativo de modelos de crecimiento poblacional
 
+## Inicio rápido en GNU/Linux
+
+Requisitos recomendados en Ubuntu 24.04 — Bash y Python 3.12 con venv y pip. Desde la raíz del repositorio:
+
+```bash
+bash Unidad1/Practica-02/linux.sh
+```
+
+Desde `Practica-02` basta con `bash linux.sh`. El script prepara un entorno virtual local. La primera instalación requiere acceso a los paquetes. Tablas y gráficas PNG de los modelos.
+
+
 ## Introducción
 
 Esta práctica estudia la evolución de una población mediante cuatro enfoques de simulación: determinístico, discreto, estocástico y continuo. Los resultados de cada enfoque se comparan con una serie de datos observados para examinar sus diferencias y evaluar su capacidad de ajuste.
@@ -59,21 +70,15 @@ El código está organizado mediante el patrón Modelo-Vista-Controlador (MVC).
 
 Los archivos de salida gráfica se guardan junto al código de la práctica. El directorio `reporte/` reúne los recursos del informe técnico y `Reporte_Practica_02.pdf` contiene el documento final.
 
-## Preparación y ejecución
+## Ejecución manual
 
-Desde la raíz del repositorio, crea y activa el entorno virtual e instala las dependencias:
+Desde la carpeta de la práctica, como alternativa al lanzador:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-Ejecuta la simulación con los datos originales:
-
-```bash
-cd Unidad1/practica02
-python3 main.py
+python -m pip install -r requirements.txt
+python main.py
 ```
 
 También puedes proporcionar otra serie de poblaciones:

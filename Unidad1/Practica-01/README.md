@@ -1,5 +1,16 @@
 # Práctica 01: Modelado matemático del comportamiento atmosférico
 
+## Inicio rápido en GNU/Linux
+
+Requisitos recomendados en Ubuntu 24.04 — Bash y Python 3.12 con venv y pip. Desde la raíz del repositorio:
+
+```bash
+bash Unidad1/Practica-01/linux.sh
+```
+
+Desde `Practica-01` basta con `bash linux.sh`. El script prepara un entorno virtual local. La primera instalación requiere acceso a los paquetes. Cuatro gráficas PNG y una tabla en consola.
+
+
 ## Objetivo
 
 Desarrollar y ejecutar un modelo matemático que permita analizar las condiciones atmosféricas durante un día y estimar la posibilidad de lluvia en diferentes horas. Para ello, se utilizan la humedad, la nubosidad y un factor asociado a la temperatura.
@@ -60,21 +71,15 @@ La solución utiliza una estructura basada en el patrón Modelo-Vista-Controlado
 
 El directorio `reporte/` contiene los recursos del informe técnico, mientras que `Reporte_Practica_01.pdf` corresponde al reporte en formato PDF.
 
-## Instalación y ejecución
+## Ejecución manual
 
-Desde la raíz del repositorio, prepara el entorno de Python:
+Desde la carpeta de la práctica, como alternativa al lanzador:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-Después, ejecuta la práctica:
-
-```bash
-cd Unidad1/practica01
-python3 main.py
+python -m pip install -r requirements.txt
+python main.py
 ```
 
 El programa presenta los resultados en consola y genera las siguientes visualizaciones:

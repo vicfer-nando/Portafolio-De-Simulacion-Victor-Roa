@@ -1,0 +1,61 @@
+name: APE en Ubuntu
+"on":
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        carpeta:
+          - Unidad1/Practica-01
+          - Unidad1/Practica-02
+          - Unidad1/Practica-03
+          - Unidad1/Practica-04
+          - Unidad2/Practica-05
+          - Unidad2/Practica-06
+          - Unidad2/Practica-07
+          - Unidad2/Practica-08
+          - Unidad2/Practica-09
+          - Unidad2/Practica-10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Ejecutar la práctica y sus comprobaciones
+        working-directory: ${{ matrix.carpeta }}
+        shell: bash
+        env:
+          MPLBACKEND: Agg
+          PYTHONUTF8: "1"
+        run: |
+          marca=$(mktemp)
+          trap 'rm -f "$marca"' EXIT
+          generado() { [[ -s "$1" && "$1" -nt "$marca" ]]; }
+          bash linux.sh < /dev/null
+          case "${PWD##*/}" in
+            Practica-01) generado indice_lluvia.png ;;
+            Practica-02) .venv/bin/python -m unittest test_model.py ;;
+            Practica-03) generado simul_lineas_espera/graficas/1_tamano_cola.png ;;
+            Practica-04) generado "Practica 4/resultados/resultados_java.csv" ;;
+            Practica-05)
+              .venv/bin/python scripts/verificar_salidas.py
+              .venv/bin/python -m unittest discover -s python/tests -v
+              mkdir -p java/build
+              javac -encoding UTF-8 -d java/build java/src/*.java java/tests/*.java
+              java -Djava.awt.headless=true -cp java/build PruebasLCG
+              ;;
+            Practica-06) generado resultados/verificacion_java.txt ;;
+            Practica-07) generado resultados/logs/resumen_ejecucion.txt ;;
+            Practica-08|Practica-09|Practica-10)
+              .venv/bin/python -m unittest discover -s tests -v
+              ;;
+          esac

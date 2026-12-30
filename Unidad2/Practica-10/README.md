@@ -1,5 +1,16 @@
 # ape10-simulacion
 
+## Inicio rápido en GNU/Linux
+
+Requisitos recomendados en Ubuntu 24.04 — Bash y Python 3.12 con venv y pip. Desde la raíz del repositorio:
+
+```bash
+bash Unidad2/Practica-10/linux.sh
+```
+
+Desde `Practica-10` basta con `bash linux.sh`. El script prepara un entorno virtual local. La primera instalación requiere acceso a los paquetes. Genera `resultados.csv` y nueve PNG en `graficos/`.
+
+
 APE 010 · Simulación (Unidad 2): análisis y generación computacional de distribuciones de probabilidad.
 
 El programa genera 10 000 muestras de nueve distribuciones con semilla fija, compara las
@@ -7,9 +18,11 @@ medidas experimentales (media, varianza y desviación estándar) con las teóric
 un gráfico por distribución con su densidad o masa teórica y las dos medias. Las
 distribuciones por aceptación-rechazo registran además su tasa de aceptación.
 
-## Inicio rápido
+## Ejecución manual desde Practica-10
 
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements.txt
 python main.py                      # genera resultados.csv y graficos/*.png
 python -m unittest discover -v      # ejecuta las pruebas

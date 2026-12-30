@@ -320,6 +320,16 @@ Guamán, J. O. (2026). *Guía de Actividades Práctico-Experimentales Nro. 007: 
 
 Práctica de Simulación de Sistemas, Universidad Nacional de Loja. Estudiante: **Victor Fernando Roa Carrión**, quinto ciclo. Docente: José O. Guamán Q. Se implementa el mismo LCG y el mismo algoritmo escalar en Python y Java para analizar precisión, tiempo y reproducibilidad.
 
+## Inicio rápido en GNU/Linux
+
+En Ubuntu 24.04 se recomienda Bash, Python 3.12 con venv y pip, y JDK 17. Desde la raíz del repositorio:
+
+```bash
+bash Unidad2/Practica-07/linux.sh
+```
+
+Desde `Practica-07` basta con `bash linux.sh`. El script prepara un entorno virtual local. La primera instalación requiere acceso a los paquetes. Actualiza los resultados, el informe y el README. Admite semilla, repeticiones y calentamientos.
+
 ## Objetivos y estructura
 
 Implementar Monte Carlo, analizar el error al variar N y comparar resultados y tiempos de Python y Java. Se utiliza la carpeta actual como raíz del proyecto y se conserva el PDF original.
@@ -342,52 +352,17 @@ ejecutar_todo.py               Alternativa portable sin ejecutar archivos PowerS
 
 Python 3.12 o posterior con `venv` y `pip` (NumPy fijado requiere ≥3.12); JDK 17 o posterior (`java` y `javac` en PATH); PowerShell en Windows o Bash en Linux. Acceso al índice de paquetes o a una caché compatible para la instalación inicial. Dependencias Python fijadas en `python/requirements.txt`. No hay dependencias externas de Java. `.venv` (Windows) y `.venv-linux` (Linux) se crean localmente sin activación ni cambios de seguridad.
 
-Entorno de los resultados actuales: Python {entorno['python'].split()[0]}, NumPy {entorno['numpy']}, Pandas {entorno['pandas']}, Matplotlib {entorno['matplotlib']}; Temurin/OpenJDK 17.0.20.1; {entorno['procesador']}, {entorno['procesadores_logicos']} procesadores lógicos, Windows 11. Detalles en `resultados/entorno_python.json` y `resultados/entorno_java.txt`.
+Entorno de los resultados actuales: Python {entorno['python'].split()[0]}, NumPy {entorno['numpy']}, Pandas {entorno['pandas']}, Matplotlib {entorno['matplotlib']}; Java según `resultados/entorno_java.txt`; {entorno['procesador']}, {entorno['procesadores_logicos']} procesadores lógicos, {entorno['sistema']}. Detalles en `resultados/entorno_python.json` y `resultados/entorno_java.txt`.
 
-## Ejecución completa
-
-Desde PowerShell, en la raíz:
-
-```powershell
-# Funciona en este equipo sin modificar la política de PowerShell:
-python ejecutar_todo.py
-# Parámetros opcionales:
-python ejecutar_todo.py --semilla 7 --repeticiones 5 --calentamientos 5
-# Script solicitado, para equipos cuya política permita ejecutar .ps1:
-.\\ejecutar_todo.ps1
-# Semilla opcional; ambos programas recibirán el mismo valor:
-.\\ejecutar_todo.ps1 -Semilla 7 -Repeticiones 5 -Calentamientos 5
-```
-
-Desde Bash en Linux:
+## Ejecución completa desde Practica-07
 
 ```bash
-bash ejecutar_todo.sh
-# Parámetros opcionales: semilla, repeticiones y calentamientos
-bash ejecutar_todo.sh 7 5 5
+bash linux.sh
+# Opcional, con parámetros personalizados
+bash linux.sh 7 5 5
 ```
 
-Los scripts verifican herramientas, crean el entorno local, instalan dependencias, ejecutan pruebas y simulaciones, compilan Java, validan CSV, generan gráficos y actualizan el informe/README. Se detienen si una etapa falla. Las rutas admiten espacios. Los tiempos cambian entre ejecuciones y los resultados se sobrescriben deliberadamente. El complemento de diez semillas conserva su conjunto fijo de semillas. La política local bloqueó el intento de ejecutar `.ps1`; se conservó la configuración y se ejecuta la alternativa Python de principio a fin. PowerShell y Bash se verifican sintácticamente; no se afirma ejecución nativa en Linux. En Linux también se puede usar `python3 ejecutar_todo.py`.
-
-## Comandos individuales (PowerShell)
-
-```powershell
-python -m venv .venv
-.\\.venv\\Scripts\\python.exe -m pip install -r python/requirements.txt
-.\\.venv\\Scripts\\python.exe python/test_monte_carlo.py
-.\\.venv\\Scripts\\python.exe python/main.py --semilla 42
-javac -encoding UTF-8 -d java/bin java/src/*.java
-java -cp java/bin Pruebas
-java -cp java/bin Main --semilla 42
-.\\.venv\\Scripts\\python.exe comparar_resultados.py
-.\\.venv\\Scripts\\python.exe python/test_integracion.py
-.\\.venv\\Scripts\\python.exe python/graficos.py
-.\\.venv\\Scripts\\python.exe python/experimento_semillas.py
-.\\.venv\\Scripts\\python.exe generar_documentacion.py
-.\\.venv\\Scripts\\python.exe verificar_entrega.py
-```
-
-Para comandos individuales en Linux: `python3 -m venv .venv-linux` y utilizar `.venv-linux/bin/python` en los mismos comandos Python. Crear previamente `java/bin` con `mkdir -p java/bin`; los comandos `javac` y `java` son iguales. No hace falta activar el entorno. No se debe comparar un archivo de una semilla con otro de una semilla diferente; la validación lo rechaza.
+El flujo crea `.venv-linux`, instala dependencias, compila Java, ejecuta las pruebas y compara los resultados. Los archivos generados sustituyen los anteriores. Los parámetros predeterminados son 42, 5 y 5.
 
 ## Algoritmo y parámetros
 

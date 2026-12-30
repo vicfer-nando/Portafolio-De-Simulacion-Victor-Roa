@@ -1,5 +1,16 @@
 # APE N.º 006 — Simulación
 
+## Inicio rápido en GNU/Linux
+
+En Ubuntu 24.04 se recomienda Bash, Python 3.12 con venv y pip, y JDK 17. Desde la raíz del repositorio:
+
+```bash
+bash Unidad2/Practica-06/linux.sh
+```
+
+Desde `Practica-06` basta con `bash linux.sh`. El script prepara un entorno virtual local. La primera instalación requiere acceso a los paquetes. Verifica ambas implementaciones y actualiza `resultados/` e `informe_resultados.md`.
+
+
 Proyecto académico en Python y Java para evaluar números de un generador congruencial lineal mediante Chi-cuadrado y Kolmogorov–Smirnov. Incluye dos configuraciones, gráficas de la distribución acumulada y una comparación real de estimación de π por Monte Carlo.
 
 La guía original de siete páginas se conserva en la raíz. No hace falta renombrar la carpeta actualmente abierta en Visual Studio Code. El informe y las tablas se regeneran con los resultados obtenidos; los tiempos dependen del equipo y pueden variar entre ejecuciones.
@@ -38,68 +49,27 @@ resultados/
 comparar_resultados.py           Valida CSV, secuencias, pruebas, π y tiempos
 informe.py                       Redacción del informe con datos validados
 informe_resultados.md            Resultados, análisis y cinco respuestas
-ejecutar_todo.ps1                Flujo completo, secuencial y verificado
+linux.sh                         Flujo completo para GNU/Linux
+ejecutar_todo.ps1                Alternativa para Windows
 ```
 
 `.venv/` es el entorno local de ejecución; `tmp/` contiene solo material de revisión del PDF y verificaciones auxiliares. No forman parte del código de la práctica. No se necesita Maven: `javac` y una única biblioteca JAR resuelven la compilación.
 
-## Requisitos e instalación
+## Ejecución por etapas en Linux
 
-Se verificó con **Python 3.13.14**, **JDK 17.0.20.1**, Windows y PowerShell. Se requiere JDK **17 o posterior** con `java` y `javac` disponibles en PATH. Las versiones de NumPy, Matplotlib y SciPy están fijadas en `requirements.txt`; conviene utilizar Python 3.13 para reproducir el entorno validado. No se requiere una extensión específica de VS Code.
+El lanzador instala las dependencias de `python/requirements.txt` y usa Apache Commons Math 3.6.1, incluido en `java/lib`. Desde la carpeta del APE se puede repetir el proceso manualmente:
 
-Desde la terminal PowerShell de VS Code, situada en la raíz:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r python/requirements.txt
-```
-
-No es necesario activar el entorno. La biblioteca Commons Math 3.6.1 ya está en `java/lib/`; si falta, `java/ejecutar.ps1` descarga esa versión desde Maven Central. Solo la instalación inicial necesita conexión. PyMuPDF se utilizó exclusivamente para inspeccionar el PDF; no es una dependencia del proyecto.
-
-## Ejecutar todo
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File ejecutar_todo.ps1
-```
-
-Este comando ejecuta las pruebas Python, la práctica Python, las comprobaciones Java, la práctica Java y la comparación, en ese orden. Guarda los registros de verificación y actualiza el informe. `-ExecutionPolicy Bypass` se aplica a ese proceso de PowerShell y permite ejecutar los scripts en equipos donde están bloqueados por defecto; no modifica la configuración permanente.
-
-Si se utiliza otro intérprete con las dependencias instaladas:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File ejecutar_todo.ps1 -Python python
-```
-
-## Ejecutar por separado
-
-Python:
-
-```powershell
-.\.venv\Scripts\python.exe -X utf8 python/main.py
-.\.venv\Scripts\python.exe -X utf8 python/verificar.py
-```
-
-Compilar y ejecutar Java:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File java/ejecutar.ps1
-powershell -NoProfile -ExecutionPolicy Bypass -File java/ejecutar.ps1 -Verificar
-```
-
-Comandos equivalentes sin el script, desde la raíz:
-
-```powershell
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r python/requirements.txt
+mkdir -p resultados java/build
+.venv/bin/python python/verificar.py
+.venv/bin/python python/main.py
 javac -encoding UTF-8 -cp java/lib/commons-math3-3.6.1.jar -d java/build java/src/main/java/ape006/*.java
-java '-Dfile.encoding=UTF-8' -cp 'java/build;java/lib/commons-math3-3.6.1.jar' ape006.Main
-java '-Dfile.encoding=UTF-8' -cp 'java/build;java/lib/commons-math3-3.6.1.jar' ape006.Verificacion
-```
-
-El directorio `java/build` debe existir al usar `javac` directamente; el script lo crea. En Linux/macOS se usa `:` como separador del classpath y `python3` en lugar de la ruta del intérprete Windows. El código Java no depende de PowerShell.
-
-Tras ejecutar ambas versiones con la misma configuración:
-
-```powershell
-.\.venv\Scripts\python.exe -X utf8 comparar_resultados.py
+java -cp java/build:java/lib/commons-math3-3.6.1.jar ape006.Verificacion
+java -cp java/build:java/lib/commons-math3-3.6.1.jar ape006.Main
+java -version > resultados/entorno_java.txt 2>&1
+.venv/bin/python comparar_resultados.py
 ```
 
 ## Cambiar parámetros
@@ -108,10 +78,10 @@ Valores iniciales: semilla=42, a=1664525, c=1013904223, m=4294967296 y N=10000 p
 
 Ambos ejecutables aceptan `--semilla`, `--a`, `--c`, `--m`, `--n` y `--salida`. Ejemplo alternativo con período 8, en carpetas separadas:
 
-```powershell
-.\.venv\Scripts\python.exe -X utf8 python/main.py --semilla 1 --a 5 --c 1 --m 8 --n 100 --salida tmp/alternativo/python
-java '-Dfile.encoding=UTF-8' -cp 'java/build;java/lib/commons-math3-3.6.1.jar' ape006.Main --semilla 1 --a 5 --c 1 --m 8 --n 100 --salida tmp/alternativo/java
-.\.venv\Scripts\python.exe -X utf8 comparar_resultados.py --python tmp/alternativo/python --java tmp/alternativo/java --salida tmp/alternativo/comparacion --informe tmp/alternativo/informe.md
+```bash
+.venv/bin/python -X utf8 python/main.py --semilla 1 --a 5 --c 1 --m 8 --n 100 --salida tmp/alternativo/python
+java '-Dfile.encoding=UTF-8' -cp 'java/build:java/lib/commons-math3-3.6.1.jar' ape006.Main --semilla 1 --a 5 --c 1 --m 8 --n 100 --salida tmp/alternativo/java
+.venv/bin/python -X utf8 comparar_resultados.py --python tmp/alternativo/python --java tmp/alternativo/java --salida tmp/alternativo/comparacion --informe tmp/alternativo/informe.md
 ```
 
 El benchmark conserva los cuatro N pedidos por la guía y utiliza la configuración principal seleccionada. Las dos configuraciones estadísticas usan el `--n` indicado. El informe alternativo está separado del entregable inicial.

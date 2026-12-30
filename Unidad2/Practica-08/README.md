@@ -1,5 +1,16 @@
 # Práctica N.º 08: Generación de variables aleatorias mediante Transformada Inversa
 
+## Inicio rápido en GNU/Linux
+
+Requisitos recomendados en Ubuntu 24.04 — Bash y Python 3.12 con venv y pip. Desde la raíz del repositorio:
+
+```bash
+bash Unidad2/Practica-08/linux.sh
+```
+
+Desde `Practica-08` basta con `bash linux.sh`. El script prepara un entorno virtual local. La primera instalación requiere acceso a los paquetes. Consulta los CSV y las figuras en `resultados/`.
+
+
 Proyecto académico de Simulación desarrollado en Python para generar una muestra uniforme y transformarla en variables exponenciales. La aplicación de consola realiza cinco actividades en orden, compara los resultados con la teoría y guarda datos y gráficas regenerables.
 
 ## Objetivos
@@ -113,12 +124,10 @@ python3 --version
 
 Se requiere Python 3.10 o posterior. Si la distribución incluye una versión anterior, se debe actualizar a una versión de la distribución que cumpla el requisito.
 
-La URL definitiva aún no está definida. Reemplazar el marcador `URL_DEL_REPOSITORIO` por la URL real de GitHub; no es una dirección válida:
+Desde la raíz del portafolio, para instalar manualmente:
 
 ```bash
-URL_DEL_REPOSITORIO='REEMPLAZAR_POR_LA_URL_REAL_DE_GITHUB'
-git clone "$URL_DEL_REPOSITORIO" practica-08
-cd practica-08
+cd Unidad2/Practica-08
 ```
 
 Crear y activar un entorno virtual, y luego instalar las dependencias locales:

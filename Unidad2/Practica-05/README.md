@@ -1,5 +1,16 @@
 # Práctica N.º 05: Implementación y análisis del Generador Congruencial Lineal en Python y Java
 
+## Inicio rápido en GNU/Linux
+
+En Ubuntu 24.04 se recomienda Bash, Python 3.12 con venv y pip, y JDK 17. Desde la raíz del repositorio:
+
+```bash
+bash Unidad2/Practica-05/linux.sh
+```
+
+Desde `Practica-05` basta con `bash linux.sh`. El script prepara un entorno virtual local. La primera instalación requiere acceso a los paquetes. Compara Python y Java en `resultados/`.
+
+
 Proyecto académico de Simulación con dos aplicaciones de consola independientes.
 Cada una genera sus secuencias mediante la recurrencia LCG, calcula estadísticas,
 exporta CSV, demuestra las propiedades del período y dibuja sus propios PNG sin
@@ -106,11 +117,10 @@ sudo apt update
 sudo apt install -y git python3 python3-venv python3-pip openjdk-17-jdk
 ```
 
-Reemplace `URL_DEL_REPOSITORIO` por la URL real de su repositorio de GitHub:
+Desde la raíz del portafolio, para instalar manualmente:
 
 ```bash
-git clone URL_DEL_REPOSITORIO practica-05
-cd practica-05
+cd Unidad2/Practica-05
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
