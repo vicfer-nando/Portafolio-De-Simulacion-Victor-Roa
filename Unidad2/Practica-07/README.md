@@ -14,7 +14,7 @@ Desde `Practica-07` basta con `bash linux.sh`. El script prepara un entorno virt
 
 ## Objetivos y estructura
 
-Implementar Monte Carlo, analizar el error al variar N y comparar resultados y tiempos de Python y Java. Se utiliza la carpeta actual como raíz del proyecto y se conserva el PDF original.
+Implementar Monte Carlo, analizar el error al variar N y comparar resultados y tiempos de Python y Java. Se utiliza la carpeta actual como raíz del proyecto.
 
 ```text
 python/                       LCG, simulación, gráficos, 14 pruebas y 5 de integración
@@ -22,7 +22,7 @@ java/src/                     Generador, MonteCarlo, Resultado, Main y Pruebas
 resultados/                   CSV, entornos, validación, mediciones y complemento
 resultados/graficos/           Cuatro imágenes PNG a 200 ppp
 resultados/logs/               Evidencias textuales de las etapas
-documentos/                   Informe y guion del video
+documentos/                   Informe generado durante la ejecución
 comparar_resultados.py        Validación cruzada y consolidación
 generar_documentacion.py      Informe/README basados en los CSV validados
 verificar_entrega.py          Integridad y comprobación final de artefactos
@@ -69,4 +69,4 @@ Menor error: N=1000000, π≈3.142712000. Tiempos condicionados por equipo, vers
 
 Gráficos en `resultados/graficos/`: [simulación](resultados/graficos/simulacion_monte_carlo.png), [convergencia](resultados/graficos/convergencia_pi.png), [error](resultados/graficos/error_absoluto.png) y [tiempos](resultados/graficos/comparacion_tiempos.png).
 
-Entrega académica: [informe completo](documentos/informe_resultados.md) y [guion de demostración](documentos/guion_video_demostracion.md). El informe responde las ocho preguntas de análisis y las cinco de control. Solo queda incorporar el enlace del video que grabará el estudiante. La guía contiene una referencia inconsistente a M/M/1 en la rúbrica; el proyecto desarrolla la estimación de π indicada por sus objetivos y procedimiento. El reporte final en Word se elaboró por separado sobre la plantilla institucional. La bibliografía de la guía oficial también remite a las diapositivas de la semana 6.
+Entrega académica: [reporte técnico del APE 07](Reporte-Tecnico-APE-07.pdf). Al ejecutar la práctica se genera también un informe en `documentos/informe_resultados.md` con los resultados de esa ejecución.

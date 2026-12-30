@@ -15,10 +15,9 @@ N=1000000: menor tiempo promedio en Java; Python=417.302360 ms; Java=5.167460 ms
 Los tiempos corresponden a esta ejecución y dependen del hardware, versiones, JIT, carga y metodología.
 
 VERIFICACIÓN DE ENTREGA: CORRECTA
-PDF original: SHA-256 intacto.
 CSV de resultados, secuencias y mediciones: validación cruzada correcta.
 Cuatro PNG válidos y de resolución suficiente.
-README, informe y guion: presentes; enlaces relativos válidos.
+README e informe presentes con enlaces relativos válidos.
 Archivos fuente, scripts y evidencias: presentes.
 La inspección visual de los gráficos se documenta por separado; este verificador comprueba archivos e integridad.
 

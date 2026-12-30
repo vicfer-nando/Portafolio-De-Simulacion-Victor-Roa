@@ -6,7 +6,7 @@ Asignatura: Simulación. Guía de práctica del 5 y 6 de noviembre de 2026.
 
 Evaluar la uniformidad de secuencias LCG mediante Chi-cuadrado y Kolmogorov-Smirnov, interpretar estadísticos y valores p, comparar configuraciones y comprobar implementaciones reproducibles en Python y Java.
 
-Se leyeron las siete páginas de `ape_guia simulacion semana 6.pdf` y se revisaron visualmente las fórmulas de la página 3. La sección 8 solo indica «Práctica necesaria para las siguientes»: no contiene rúbrica ni puntajes. La página 7 contiene la aprobación, sin actividades adicionales. No se inventan criterios de evaluación.
+Se leyeron las siete páginas de la guía de la semana 6 y se revisaron visualmente las fórmulas de la página 3. La sección 8 solo indica «Práctica necesaria para las siguientes»: no contiene rúbrica ni puntajes. La página 7 contiene la aprobación, sin actividades adicionales. No se inventan criterios de evaluación.
 
 ## 2. Implementaciones y decisiones
 

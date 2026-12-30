@@ -13,12 +13,12 @@ Desde `Practica-06` basta con `bash linux.sh`. El script prepara un entorno virt
 
 Proyecto académico en Python y Java para evaluar números de un generador congruencial lineal mediante Chi-cuadrado y Kolmogorov–Smirnov. Incluye dos configuraciones, gráficas de la distribución acumulada y una comparación real de estimación de π por Monte Carlo.
 
-La guía original de siete páginas se conserva en la raíz. No hace falta renombrar la carpeta actualmente abierta en Visual Studio Code. El informe y las tablas se regeneran con los resultados obtenidos; los tiempos dependen del equipo y pueden variar entre ejecuciones.
+[Reporte técnico del APE 06](Reporte-Tecnico-APE-06.pdf). El informe en Markdown y las tablas se regeneran con los resultados obtenidos; los tiempos dependen del equipo y pueden variar entre ejecuciones.
 
 ## Estructura y responsabilidades
 
 ```text
-ape_guia simulacion semana 6.pdf   Fuente de requisitos, sin modificar
+Reporte-Tecnico-APE-06.pdf        Informe de la práctica
 python/
   main.py                        Argumentos, ejecución y CSV
   lcg.py                         Parámetros, validación y estados LCG
@@ -126,7 +126,7 @@ Las siete páginas se revisaron antes de programar y se contrastaron de nuevo al
 | Conclusiones sustentadas (p. 6) | Informe generado desde datos validados | Cumplido |
 | Cinco preguntas de control (p. 6) | Sección 7 del informe | Cumplido |
 | Evaluación y bibliografía (p. 6) | Se conserva lo indicado; sin rúbrica ni referencias inventadas | Revisado |
-| Elaboración/aprobación (pp. 6–7) | PDF original conservado | Revisado; sin requisito de código |
+| Elaboración/aprobación (pp. 6–7) | Guía consultada | Revisado; sin requisito de código |
 | Modularidad, entradas y casos límite solicitados | 11 pruebas Python, 50 comprobaciones Java y validación cruzada | Verificado |
 
 Las pruebas incluyen secuencia conocida, módulo pequeño y período 8, punto fijo, cero, overflow, módulo máximo, intervalos y frontera próxima a 1, empates y ambos lados de KS, N=1 en KS, muestras inválidas, umbral p=0,05 y conteos Monte Carlo contrastados con pares generados por separado. Los estadísticos también se contrastan con las funciones de referencia de las bibliotecas. Los registros de pruebas y el informe acompañan esta entrega. No quedan requisitos de implementación pendientes.

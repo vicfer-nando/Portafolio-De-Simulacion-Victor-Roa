@@ -1,6 +1,5 @@
-"""Verificación de artefactos reales, enlaces e integridad del documento original."""
+"""Verificación de resultados, archivos y enlaces de la práctica."""
 
-import hashlib
 from pathlib import Path
 import re
 from urllib.parse import unquote
@@ -10,13 +9,9 @@ from PIL import Image
 from comparar_resultados import comparar
 
 RAIZ = Path(__file__).resolve().parent
-HASH_PDF = "115d37312efca352d7dcb73b702b2d354e61fd06af75fad970c373f9dd944dab"
 
 
 def verificar():
-    pdf = RAIZ / "ape_guia simulacion semana 7-signed.pdf"
-    if hashlib.sha256(pdf.read_bytes()).hexdigest() != HASH_PDF:
-        raise ValueError("El PDF original ha cambiado.")
     comparar(RAIZ / "resultados")
     nombres = ["simulacion_monte_carlo.png", "convergencia_pi.png", "error_absoluto.png", "comparacion_tiempos.png"]
     for nombre in nombres:
@@ -24,7 +19,7 @@ def verificar():
             imagen.load()
             if imagen.width < 1000 or imagen.height < 1000:
                 raise ValueError(f"Resolución insuficiente: {nombre}")
-    for nombre in ("README.md", "documentos/informe_resultados.md", "documentos/guion_video_demostracion.md"):
+    for nombre in ("README.md", "documentos/informe_resultados.md"):
         ruta = RAIZ / nombre
         texto = ruta.read_text(encoding="utf-8")
         if any(ord(caracter) < 32 and caracter not in "\n\r\t" for caracter in texto):
@@ -47,10 +42,9 @@ def verificar():
         if not ruta.is_file() or ruta.stat().st_size == 0:
             raise ValueError(f"Archivo ausente o vacío: {nombre}")
     texto = ("VERIFICACIÓN DE ENTREGA: CORRECTA\n"
-             "PDF original: SHA-256 intacto.\n"
              "CSV de resultados, secuencias y mediciones: validación cruzada correcta.\n"
              "Cuatro PNG válidos y de resolución suficiente.\n"
-             "README, informe y guion: presentes; enlaces relativos válidos.\n"
+             "README e informe presentes con enlaces relativos válidos.\n"
              "Archivos fuente, scripts y evidencias: presentes.\n"
              "La inspección visual de los gráficos se documenta por separado; este verificador comprueba archivos e integridad.\n")
     (RAIZ / "resultados/verificacion_entrega.txt").write_text(texto, encoding="utf-8")

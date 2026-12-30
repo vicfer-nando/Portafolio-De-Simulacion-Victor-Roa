@@ -130,7 +130,7 @@ Para indicadores independientes de pertenencia, Var(Nc/N)=p(1−p)/N y el error 
 
 ## 5. Procedimiento y metodología
 
-1. Se leyó completamente la guía, se conservó el PDF original y se comprobó la disponibilidad de Python, Java y javac. La bibliografía de la guía también remite a las diapositivas de la semana 6.
+1. Se leyó completamente la guía y se comprobó la disponibilidad de Python, Java y javac. La bibliografía de la guía también remite a las diapositivas de la semana 6.
 2. Se separaron los módulos Python, las clases Java, los resultados y los documentos en subcarpetas de la raíz existente, evitando duplicar el proyecto en una carpeta adicional.
 3. Se implementó el mismo LCG con a=1664525, c=1013904223 y m=4294967296. Las semillas válidas son enteros de 0 a 4294967295.
 4. Python y Java generan dos coordenadas por punto y contabilizan la condición x²+y² ≤ 1. Se validan tamaños positivos; Python restringe N al mismo rango entero admitido por Java.
@@ -300,17 +300,17 @@ Resumen real de la validación:
 {validacion.strip()}
 ```
 
-La salida completa de los programas se conserva en [ejecución Python](../resultados/logs/ejecucion_python.txt), [ejecución Java](../resultados/logs/ejecucion_java.txt) y [validación cruzada](../resultados/validacion_cruzada.txt). Los scripts comprueban sus códigos de salida y se detienen ante fallos. `verificar_entrega.py` comprueba integridad del PDF, archivos, imágenes y enlaces de los Markdown. La ejecución completa se registra en `../resultados/logs/resumen_ejecucion.txt` cuando todas las etapas terminan correctamente.
+La salida completa de los programas se conserva en [ejecución Python](../resultados/logs/ejecucion_python.txt), [ejecución Java](../resultados/logs/ejecucion_java.txt) y [validación cruzada](../resultados/validacion_cruzada.txt). Los scripts comprueban sus códigos de salida y se detienen ante fallos. `verificar_entrega.py` comprueba archivos, imágenes y enlaces de los Markdown. La ejecución completa se registra en `../resultados/logs/resumen_ejecucion.txt` cuando todas las etapas terminan correctamente.
 
 El intento de ejecutar directamente `ejecutar_todo.ps1` fue rechazado porque la política local deshabilita scripts PowerShell. No se alteró esa política. Se añadió `ejecutar_todo.py` como ejecutor equivalente y se utiliza para probar todas las etapas de principio a fin; se verifica su código de salida y se conserva el registro final. Los scripts PowerShell y Bash se revisan mediante sus analizadores de sintaxis. No se afirma una ejecución nativa en Linux porque este equipo ejecuta Windows. La disponibilidad de Python/venv, JDK y acceso a paquetes es requisito para repetir el proyecto en otro equipo. El reporte final en Word se elaboró por separado sobre la plantilla institucional; la grabación del video queda pendiente de incorporar.
 
 **Enlace del video de demostración: pendiente de incorporar por el estudiante después de grabarlo.**
 
-Guion disponible en [guion del video](guion_video_demostracion.md), con duración sugerida de 5 a 8 minutos; la guía oficial no fija duración.
+Para la demostración, ejecute la práctica y compare las estimaciones y los tiempos de Python y Java.
 
 ## 10. Bibliografía
 
-Guamán, J. O. (2026). *Guía de Actividades Práctico-Experimentales Nro. 007: Estimación de resultados mediante el método de Monte Carlo*. Universidad Nacional de Loja, FEIRNNR, Carrera de Computación. [PDF oficial conservado](../ape_guia%20simulacion%20semana%207-signed.pdf). Documento de cuatro páginas, leído completamente, incluidas las preguntas, rúbrica y aprobación.
+Guamán, J. O. (2026). *Guía de Actividades Práctico-Experimentales Nro. 007: Estimación de resultados mediante el método de Monte Carlo*. Universidad Nacional de Loja, FEIRNNR, Carrera de Computación.
 
 [2] “Diapositivas de la semana 6,” material de apoyo de la asignatura Simulación, Carrera de Computación, Universidad Nacional de Loja.
 '''
@@ -332,7 +332,7 @@ Desde `Practica-07` basta con `bash linux.sh`. El script prepara un entorno virt
 
 ## Objetivos y estructura
 
-Implementar Monte Carlo, analizar el error al variar N y comparar resultados y tiempos de Python y Java. Se utiliza la carpeta actual como raíz del proyecto y se conserva el PDF original.
+Implementar Monte Carlo, analizar el error al variar N y comparar resultados y tiempos de Python y Java. Se utiliza la carpeta actual como raíz del proyecto.
 
 ```text
 python/                       LCG, simulación, gráficos, 14 pruebas y 5 de integración
@@ -340,7 +340,7 @@ java/src/                     Generador, MonteCarlo, Resultado, Main y Pruebas
 resultados/                   CSV, entornos, validación, mediciones y complemento
 resultados/graficos/           Cuatro imágenes PNG a 200 ppp
 resultados/logs/               Evidencias textuales de las etapas
-documentos/                   Informe y guion del video
+documentos/                   Informe generado durante la ejecución
 comparar_resultados.py        Validación cruzada y consolidación
 generar_documentacion.py      Informe/README basados en los CSV validados
 verificar_entrega.py          Integridad y comprobación final de artefactos
@@ -382,7 +382,7 @@ Menor error: N={int(mejor.N)}, π≈{mejor.pi_estimado:.9f}. Tiempos condicionad
 
 Gráficos en `resultados/graficos/`: [simulación](resultados/graficos/simulacion_monte_carlo.png), [convergencia](resultados/graficos/convergencia_pi.png), [error](resultados/graficos/error_absoluto.png) y [tiempos](resultados/graficos/comparacion_tiempos.png).
 
-Entrega académica: [informe completo](documentos/informe_resultados.md) y [guion de demostración](documentos/guion_video_demostracion.md). El informe responde las ocho preguntas de análisis y las cinco de control. Solo queda incorporar el enlace del video que grabará el estudiante. La guía contiene una referencia inconsistente a M/M/1 en la rúbrica; el proyecto desarrolla la estimación de π indicada por sus objetivos y procedimiento. El reporte final en Word se elaboró por separado sobre la plantilla institucional. La bibliografía de la guía oficial también remite a las diapositivas de la semana 6.
+Entrega académica: [reporte técnico del APE 07](Reporte-Tecnico-APE-07.pdf). Al ejecutar la práctica se genera también un informe en `documentos/informe_resultados.md` con los resultados de esa ejecución.
 '''
     (RAIZ / "README.md").write_text(readme, encoding="utf-8")
     print("Informe y README actualizados a partir de los CSV validados.")
