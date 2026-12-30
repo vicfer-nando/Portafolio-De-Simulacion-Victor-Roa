@@ -378,15 +378,9 @@ comparador rechace alteraciones y truncamientos. No modifica los resultados de e
 
 ## Validación y GitHub Actions
 
-El [registro de validación](docs/validacion.md) distingue lo ejecutado localmente
-de lo pendiente. No se afirma una validación real en Linux ni una ejecución de
-GitHub Actions sin evidencia de ella.
+En la [validación del portafolio](https://github.com/vicfer-nando/Portafolio-De-Simulacion-Victor-Roa/actions/runs/52693246349), el APE 05 se ejecutó correctamente en Ubuntu 24.04 con Python 3.12 y JDK 17. El trabajo ejecuta `bash linux.sh`, verifica las salidas y corre las pruebas de Python y Java. Consulta el [registro de validación](docs/validacion.md) para ver las comparaciones por semilla.
 
-El [workflow de Ubuntu](.github/workflows/linux.yml) se activa con pushes y pull
-requests. Usa Python 3.10 (mínimo declarado) y 3.13 con JDK 17, prepara `.venv`,
-ejecuta `pip check`, pruebas de ambos lenguajes, integración, Bash desde otra carpeta,
-comparación y comprobación de salidas. Conserva resultados como artefactos y falla
-si hay discrepancias. Su primera ejecución real queda pendiente de publicar el repositorio.
+El [flujo del portafolio](../../.github/workflows/ape-ubuntu.yml) se inicia manualmente desde GitHub Actions. El archivo local `.github/workflows/linux.yml` describe pruebas adicionales para una publicación independiente de esta práctica.
 
 ## Conclusiones
 

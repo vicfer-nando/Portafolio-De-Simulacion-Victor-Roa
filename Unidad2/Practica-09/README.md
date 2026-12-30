@@ -289,9 +289,11 @@ La batería de 36 pruebas incluye pares (X,U) conocidos y casos de igualdad en l
 
 También comprueba reproducibilidad, separación de los flujos, momentos conocidos, casos de muestra vacía/unitaria, ejecución desde otro directorio, creación de una salida inexistente con espacios, exportación de las 52000 decisiones y decodificación real de los seis PNG. La integración se ejecuta en un subproceso sin variables de pantalla. Las tolerancias de aceptación usan seis desviaciones típicas binomiales más el margen de un candidato, con semillas fijas; no se impone una tasa exacta ni un umbral de valor p.
 
-La verificación local se realizó en Windows con Python 3.13.14 en un entorno virtual limpio. Las 36 pruebas finalizaron correctamente y `pip check` no encontró dependencias incompatibles. Se ejecutaron la aplicación completa y las pruebas en una copia temporal con solo los archivos publicables; los doce resultados regenerados coincidieron byte por byte con el ejemplo. Se revisaron visualmente las seis figuras. **No se realizó una prueba real en GNU/Linux: este entorno no dispone de Linux ni WSL instalado.** La visualización interactiva en Linux queda pendiente de validación en una sesión con pantalla.
+La verificación local se realizó en Windows con Python 3.13.14 en un entorno virtual limpio. Las 36 pruebas finalizaron correctamente y `pip check` no encontró dependencias incompatibles. Se ejecutaron la aplicación completa y las pruebas en una copia temporal con solo los archivos publicables; los doce resultados regenerados coincidieron byte por byte con el ejemplo. Se revisaron visualmente las seis figuras.
 
-El flujo [.github/workflows/linux.yml](.github/workflows/linux.yml) está configurado para `push` y `pull_request`, con ejecutor Ubuntu y Python 3.10, 3.11, 3.12 y 3.13. Instala dependencias, ejecuta `pip check`, las pruebas y toda la aplicación con Agg; después comprueba PNG, CSV, JSON y contadores. **Su ejecución en GitHub Actions está pendiente** hasta publicar el repositorio y producir un evento. No requiere credenciales o servicios adicionales.
+En la [validación del portafolio](https://github.com/vicfer-nando/Portafolio-De-Simulacion-Victor-Roa/actions/runs/52693246349), el APE 09 se ejecutó correctamente en Ubuntu 24.04 con Python 3.12 mediante `bash linux.sh` y las pruebas de `tests/`. Matplotlib usó el backend `Agg` para guardar las figuras sin pantalla. La prueba no cubre las ventanas interactivas de un escritorio Linux.
+
+El [flujo del portafolio](../../.github/workflows/ape-ubuntu.yml) se ejecuta manualmente. El archivo local `.github/workflows/linux.yml` se conserva como configuración para ejecutar la práctica como proyecto independiente.
 
 ## Conclusiones
 

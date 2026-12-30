@@ -1,10 +1,8 @@
-# Registro de validación - 27 de noviembre de 2026
+# Registro de validación del APE 05
 
-## Entorno realmente utilizado
+## Prueba local del 27 de noviembre de 2026
 
-- Sistema anfitrión: Microsoft Windows; no se dispone de GNU/Linux ni de una
-  distribución WSL instalada. No se instaló ningún sistema operativo ni se cambió
-  la configuración del equipo.
+- Sistema anfitrión de la prueba local: Microsoft Windows.
 - Python 3.13.14 en un entorno virtual aislado del proyecto.
 - OpenJDK Temurin 17.0.20.1.
 - Matplotlib 3.11.2 y NumPy 2.5.5, instalados desde `requirements.txt`.
@@ -65,11 +63,6 @@ las muestras de 10000 estados de cada semilla. El ejemplo pequeño tiene ciclo
 16 sin transitorio; el ejemplo inadecuado tiene transitorio 4 y ciclo 1 en cero.
 Cambiar la semilla conserva el período y cambia el punto de inicio del mismo ciclo.
 
-## Comprobaciones pendientes de otro entorno
+## Validación en Ubuntu
 
-- Ejecución real en Ubuntu o Debian, incluyendo instalación y Bash sin adaptación.
-- Ejecución real con Python 3.10, la versión mínima declarada.
-- Primera ejecución del workflow en GitHub Actions. Está configurado para Ubuntu,
-  Python 3.10 y 3.13 con JDK 17, pero no se ha publicado ni ejecutado remotamente.
-
-No se han realizado commits, pushes ni publicaciones automáticas.
+En la [validación del portafolio](https://github.com/vicfer-nando/Portafolio-De-Simulacion-Victor-Roa/actions/runs/52693246349), el APE 05 se ejecutó correctamente en Ubuntu 24.04 con Python 3.12 y JDK 17. La ejecución incluyó el lanzador Bash, la comparación de salidas y las pruebas de ambos lenguajes. Esta comprobación se limita a esas versiones y a Ubuntu 24.04.

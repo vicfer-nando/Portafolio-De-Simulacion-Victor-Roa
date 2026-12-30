@@ -240,7 +240,8 @@ Las pruebas de integración ejecutan el programa en una copia temporal con solo 
 - Ejecución principal completada con 10 000 filas de muestras, tres PNG, dos CSV y el registro de configuración.
 - Instalación verificada en un entorno virtual sin acceso a paquetes globales; `python -m pip check` terminó sin incompatibilidades.
 - Inspección visual de las tres gráficas de ejemplo completada.
-- Entorno real de validación: **Windows con Python 3.13.14**, utilizando las versiones fijadas en `requirements.txt`. No había GNU/Linux ni WSL disponibles; **no se ha verificado la ejecución en GNU/Linux**. El código y las instrucciones están orientados a ese sistema, pero esa comprobación queda pendiente, al igual que las ventanas interactivas en un escritorio Linux.
+- Validación local en Windows con Python 3.13.14 y las versiones fijadas en `requirements.txt`.
+- En la [validación del portafolio](https://github.com/vicfer-nando/Portafolio-De-Simulacion-Victor-Roa/actions/runs/52693246349), el APE 08 se ejecutó correctamente en Ubuntu 24.04 con Python 3.12 mediante `bash linux.sh` y las pruebas de `tests/`. Matplotlib usó el backend `Agg` para guardar las figuras sin pantalla. La prueba no cubre las ventanas interactivas de un escritorio Linux.
 
 ## Conclusiones
 
